@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Megraine: Simple Migraine Tracker &amp; Headache Diary</title>
+<meta name="description" content="A simple migraine tracker for iPhone. Log each migraine day as Mild, Moderate or Severe with one tap and see your year at a glance. No account, no data collected.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="apple-itunes-app" content="app-id=6837993242">
+<link rel="canonical" href="https://bahertamer.github.io/MegraineWebsite/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/home.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<linearGradient id="gMild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDE2E8"/><stop offset="1" stop-color="#8A939F"/></linearGradient>
+<linearGradient id="gModerate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3A6"/><stop offset="1" stop-color="#D9A445"/></linearGradient>
+<linearGradient id="gSevere" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2A6F5"/><stop offset="1" stop-color="#6A38BE"/></linearGradient>
+<linearGradient id="mgHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E5DC"/><stop offset=".5" stop-color="#B4BCC6"/><stop offset="1" stop-color="#8A939F"/></linearGradient>
+<linearGradient id="mgSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4BCC6"/><stop offset=".5" stop-color="#F2C46D"/><stop offset="1" stop-color="#8450D0"/></linearGradient>
+</svg>
+<a class="skip-link" href="#main">Skip to Content</a>
+
+<header class="site-head wrap">
+<a class="brand" href="./"><svg aria-hidden="true" width="18" height="38" viewBox="0 0 40 84"><rect x="1.5" y="1.5" width="37" height="81" rx="18.5" fill="#0B0B0C" stroke="url(#mgHead)" stroke-width="2.4" stroke-opacity=".85"/><path d="M20 9A11 11 0 0 0 9 20V64A11 11 0 0 0 20 75Z" fill="url(#mgSide)"/></svg><span>Megraine</span></a>
+<nav class="pill-nav" aria-label="Site">
+<a href="./" aria-current="page">Home</a>
+<a href="support/">Support</a>
+<a href="privacy/">Privacy</a>
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" aria-label="Terms of Use, opens Apple's site">Terms<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-label="Introduction">
+<div class="wrap">
+
+<div class="welcome">
+<svg role="img" aria-label="Megraine migraine tracker" width="40" height="84" viewBox="0 0 40 84"><rect x="1.6" y="1.6" width="36.8" height="80.8" rx="18.4" fill="#0B0B0C" stroke="url(#mgHead)" stroke-width="1.6" stroke-opacity=".7"/><path d="M20 9.5A10.8 10.8 0 0 0 9.2 20.3V63.7A10.8 10.8 0 0 0 20 74.5Z" fill="url(#mgSide)"/></svg>
+<h1 class="display">Your Simple Migraine Tracker</h1>
+<p class="subtitle">One tap to log<br>a migraine, quietly.</p>
+<ul class="omissions" aria-label="What Megraine leaves out">
+<li>No account</li>
+<li>No setup</li>
+<li>No forms to fill in</li>
+<li>No location access</li>
+<li>No weather tracking</li>
+<li>No notifications</li>
+<li>No bright screens</li>
+<li>No data collected</li>
+</ul>
+<a class="badge" href="https://apps.apple.com/app/apple-store/id6837993242?pt=128856732&amp;ct=website-hero&amp;mt=8"><img src="assets/badges/download-black.svg" alt="Download Megraine on the App Store" width="162" height="54"></a>
+</div>
+
+<!-- A working copy of the app's Today screen. Nothing is saved: reloading the page starts over. -->
+<div class="demo" aria-label="Try logging, as on the app's Today screen">
+<div class="demo-ask">
+<h2>Migraine today?</h2>
+<p>Tap how bad it is.</p>
+</div>
+<div class="orbs">
+<div class="orb-ring" aria-hidden="true"></div>
+<button class="orb" type="button" data-level="mild"><span class="glyph"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 4px rgba(154,163,174,.42))"><circle cx="12" cy="12" r="10.5" fill="url(#gMild)"/></svg></span><span class="name">Mild</span></button>
+<button class="orb" type="button" data-level="moderate"><span class="glyph"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 6px rgba(242,196,109,.34))"><path d="M12 3.6L22 20.4H2Z" fill="url(#gModerate)" stroke="url(#gModerate)" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="name">Moderate</span></button>
+<button class="orb" type="button" data-level="severe"><span class="glyph"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 8px rgba(132,80,208,.62))"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="url(#gSevere)"/></svg></span><span class="name">Severe</span></button>
+</div>
+
+<div class="demo-foot">
+<div class="info-row demo-pick">
+<div><button class="info" type="button" data-level="mild" aria-label="What Mild means" aria-expanded="false" aria-controls="tip"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12.4" cy="4.6" r="2.3"/><path d="M8 9.2h6.2v9.6h2.6V21.6H7.4v-2.8h3.2v-6.8H8z"/></svg></button></div>
+<div><button class="info" type="button" data-level="moderate" aria-label="What Moderate means" aria-expanded="false" aria-controls="tip"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12.4" cy="4.6" r="2.3"/><path d="M8 9.2h6.2v9.6h2.6V21.6H7.4v-2.8h3.2v-6.8H8z"/></svg></button></div>
+<div><button class="info" type="button" data-level="severe" aria-label="What Severe means" aria-expanded="false" aria-controls="tip"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12.4" cy="4.6" r="2.3"/><path d="M8 9.2h6.2v9.6h2.6V21.6H7.4v-2.8h3.2v-6.8H8z"/></svg></button></div>
+</div>
+<section class="tip card" id="tip" aria-live="polite" hidden>
+<svg data-shape="mild" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gMild)"/></svg>
+<svg data-shape="moderate" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3.6L22 20.4H2Z" fill="url(#gModerate)" stroke="url(#gModerate)" stroke-width="2.6" stroke-linejoin="round"/></svg>
+<svg data-shape="severe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="url(#gSevere)"/></svg>
+<div>
+<p><span class="tip-title"></span>&#160;&#160;<span class="tip-level"></span></p>
+<p class="tip-text"></p>
+</div>
+</section>
+<p class="hint demo-pick">To see what a level means, tap<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12.4" cy="4.6" r="2.3"/><path d="M8 9.2h6.2v9.6h2.6V21.6H7.4v-2.8h3.2v-6.8H8z"/></svg>.</p>
+<div class="logged" aria-live="polite" hidden>
+<p class="level"></p>
+<p class="when">Logged for today</p>
+</div>
+<button class="knob remove" type="button" hidden>Remove Entry<span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span></button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="history-title">
+<header>
+<h2 id="history-title" class="section-title">A day without an entry is a migraine-free day.</h2>
+<p class="lede">History shows your year as twelve small months, each migraine day as its shape. Tap a month to see its calendar, and fill in or change any past day there.</p>
+</header>
+<div class="year" role="img" aria-label="A year of migraine days in Megraine’s History: twelve months, each migraine day drawn as a circle, triangle or square."></div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="features-title">
+<h2 id="features-title" class="section-title">Calm, private, in sync.</h2>
+<div class="features">
+
+<article class="feature" style="--tint: 255, 55, 95">
+<div class="feature-art" aria-hidden="true"><span class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></span></div>
+<div class="feature-body">
+<h3>Apple Health</h3>
+<p>Save each entry to Health as a headache with its severity, if you choose. Megraine only writes. It never reads your Health data.</p>
+</div>
+</article>
+
+<article class="feature" style="--tint: 10, 132, 255">
+<div class="feature-art" aria-hidden="true"><span class="tile"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.9 10.6 4.2 4.2 0 0 1 18 19H7z"/></svg></span></div>
+<div class="feature-body">
+<h3>iCloud Sync</h3>
+<p>Your entries follow you to every device through your own iCloud. No account to make, and nothing ever reaches the developer.</p>
+</div>
+</article>
+
+<article class="feature" style="--tint: 191, 90, 242">
+<div class="feature-art" aria-hidden="true"><span class="tile"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 9 9 0 1 0 20.5 14.6z"/></svg></span></div>
+<div class="feature-body">
+<h3>Always Dark</h3>
+<p>Pure black with calm colors picked for light-sensitive eyes. Nothing bright, nothing flashing, even in the middle of an attack.</p>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="wrap note" aria-label="A note from the developer">
+<div class="note-mark" aria-hidden="true"><svg width="56" height="116" viewBox="0 0 40 84"><rect x="1.4" y="1.4" width="37.2" height="81.2" rx="18.6" fill="#0B0B0C" stroke="url(#mgHead)" stroke-width="1.8"/><path d="M20 7.6A12 12 0 0 1 32 19.6V64.4A12 12 0 0 1 20 76.4Z" fill="url(#mgSide)"/></svg></div>
+<p>I get migraines too. I wanted something dark, quiet, and one tap away. I hope it’s there when you need it most.</p>
+<div class="signature">
+<img src="assets/signature.svg" alt="Baher Tamer" width="215" height="52" loading="lazy">
+<span>Developer of Megraine</span>
+</div>
+<a class="badge" href="https://apps.apple.com/app/apple-store/id6837993242?pt=128856732&amp;ct=website-note&amp;mt=8"><img src="assets/badges/download-black.svg" alt="Download Megraine on the App Store" width="162" height="54" loading="lazy"></a>
+</section>
+</main>
+
+<footer class="site-foot">
+<div class="wrap">
+<span>© 2027 Baher Tamer</span>
+<nav aria-label="Footer">
+<a href="support/">Support</a>
+<a href="privacy/">Privacy Policy</a>
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
